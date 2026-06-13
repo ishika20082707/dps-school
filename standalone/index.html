@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Report Card System</title>
+  <!-- Tailwind CSS CDN for high quality styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col font-sans">
+
+  <!-- Header Panel -->
+  <header class="bg-white border-b border-slate-100 shadow-sm sticky top-0 z-40 print:hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white">
+            <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h1 class="text-lg md:text-xl font-black text-slate-800 tracking-tight">St. Jude's Academy</h1>
+            <span class="text-[10px] font-bold text-indigo-600 uppercase tracking-widest block">Report Card System</span>
+          </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="hidden md:flex items-center gap-1">
+          <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-indigo-700 bg-indigo-50">
+            <i data-lucide="home" class="w-4 h-4"></i> Home
+          </button>
+          <button onclick="switchTab('add-student')" id="nav-add-student" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-50">
+            <i data-lucide="user-plus" class="w-4 h-4"></i> Add Student
+          </button>
+          <button onclick="switchTab('student-list')" id="nav-student-list" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-50">
+            <i data-lucide="users" class="w-4 h-4"></i> Student List
+          </button>
+          <button onclick="switchTab('report-cards')" id="nav-report-cards" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-50">
+            <i data-lucide="clipboard-list" class="w-4 h-4"></i> Report Cards
+          </button>
+          <button onclick="switchTab('sports-gallery')" id="nav-sports-gallery" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-50">
+            <i data-lucide="trophy" class="w-4 h-4"></i> Sports Gallery
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notification Banner -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 p-4 rounded-xl shadow-lg flex items-center gap-3 bg-white border border-emerald-100 text-emerald-800 transition-all duration-300 transform translate-y-20 opacity-0 pointer-events-none">
+    <div id="toast-indicator" class="w-2.5 h-2.5 rounded-full bg-emerald-500"></div>
+    <span id="toast-message" class="text-sm font-semibold">Message here</span>
+  </div>
+
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+    
+    <!-- Tab: Home / Dashboard -->
+    <section id="tab-home" class="tab-content space-y-8">
+      <div class="relative overflow-hidden bg-gradient-to-r from-blue-700 to-indigo-800 text-white p-8 rounded-3xl shadow-xl">
+        <div class="relative z-10 max-w-2xl">
+          <span class="bg-indigo-600/50 text-indigo-100 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">
+            Academic Year 2026 (Standalone Mode)
+          </span>
+          <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight mt-3">DPS SCHOOL ROHINI</h2>
+          <p class="mt-2 text-indigo-100 text-sm max-w-lg">
+            Manage reports, track grading performance, and review detailed class analytics with pure HTML, CSS, & Vanilla JS.
+          </p>
+          <div class="flex gap-3 mt-6">
+            <button onclick="switchTab('add-student')" class="bg-white text-indigo-800 hover:bg-neutral-100 px-5 py-2.5 rounded-xl font-semibold text-sm shadow-md transition-colors">
+              Add New Student
+            </button>
+            <button onclick="switchTab('student-list')" class="bg-indigo-650/40 text-white border border-white/20 hover:bg-indigo-600/60 px-5 py-2.5 rounded-xl font-semibold text-sm backdrop-blur-sm transition-colors">
+              View Student List
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Counters -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-neutral-100 shadow-sm flex items-center gap-5">
+          <div class="p-4 bg-blue-50 text-blue-600 rounded-2xl"><i data-lucide="users" class="w-8 h-8"></i></div>
+          <div>
+            <span class="text-xs font-medium text-neutral-400 uppercase tracking-wider">Total Students</span>
+            <h3 id="stat-total" class="text-3xl font-extrabold text-neutral-800 mt-1">0</h3>
+          </div>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-neutral-100 shadow-sm flex items-center gap-5">
+          <div class="p-4 bg-emerald-50 text-emerald-600 rounded-2xl"><i data-lucide="award" class="w-8 h-8"></i></div>
+          <div>
+            <span class="text-xs font-medium text-neutral-400 uppercase tracking-wider">Highest Score</span>
+            <h3 id="stat-highest" class="text-3xl font-extrabold text-neutral-800 mt-1">N/A</h3>
+          </div>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-neutral-100 shadow-sm flex items-center gap-5">
+          <div class="p-4 bg-purple-50 text-purple-600 rounded-2xl"><i data-lucide="trending-up" class="w-8 h-8"></i></div>
+          <div>
+            <span class="text-xs font-medium text-neutral-400 uppercase tracking-wider">Average Score</span>
+            <h3 id="stat-avg" class="text-3xl font-extrabold text-neutral-800 mt-1">N/A</h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts / Distribution lists -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="bg-white p-6 rounded-2xl border border-neutral-100 shadow-sm">
+          <h3 class="text-lg font-bold text-neutral-800 flex items-center gap-2 mb-6">
+            <i data-lucide="graduation-cap" class="text-blue-600 w-5 h-5"></i> Class Distribution
+          </h3>
+          <div id="class-distribution-list" class="space-y-4">
+            <!-- Dynamic distribution bars go here -->
+          </div>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-neutral-100 shadow-sm">
+          <h3 class="text-lg font-bold text-neutral-800 flex items-center gap-2 mb-6">
+            <i data-lucide="award" class="text-amber-500 w-5 h-5"></i> Top Performing Achievers
+          </h3>
+          <div id="top-performers-list" class="space-y-4">
+            <!-- Dynamic list goes here -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab: Add/Edit Student Form -->
+    <section id="tab-add-student" class="tab-content hidden max-w-2xl mx-auto space-y-6">
+      <div class="bg-gradient-to-r from-teal-500 to-indigo-600 p-6 rounded-2xl text-white shadow-md flex items-center justify-between">
+        <div>
+          <h2 id="form-title" class="text-xl font-bold flex items-center gap-2">
+            <i data-lucide="user-plus" class="text-teal-200"></i> Student Enrollment Form
+          </h2>
+          <p class="text-teal-50 text-xs mt-1">Enroll standard student credentials, grades, and communication lines below.</p>
+        </div>
+      </div>
+
+      <div class="bg-white p-8 rounded-2xl border border-neutral-100 shadow-sm">
+        <form id="student-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-2">
+              <label class="block text-sm font-semibold text-neutral-700">Student ID *</label>
+              <input type="text" id="student-id" placeholder="e.g. S-101" required class="w-full px-4 py-2.5 rounded-xl border border-neutral-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+              <span id="err-id" class="text-xs text-red-500 font-medium hidden"></span>
+            </div>
+            <div class="space-y-2">
+              <label class="block text-sm font-semibold text-neutral-700">Email Address *</label>
+              <input type="email" id="student-email" placeholder="student@school.com" required class="w-full px-4 py-2.5 rounded-xl border border-neutral-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+            </div>
+            <div class="space-y-2 md:col-span-2">
+              <label class="block text-sm font-semibold text-neutral-700">Student Full Name *</label>
+              <input type="text" id="student-name" placeholder="Enter full name" required class="w-full px-4 py-2.5 rounded-xl border border-neutral-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+            </div>
+            <div class="space-y-2 md:col-span-2">
+              <label class="block text-sm font-semibold text-neutral-700">School Class / Grade *</label>
+              <select id="student-class" class="w-full px-4 py-2.5 rounded-xl border border-neutral-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+                <option value="Class 10">Class 10</option>
+                <option value="Class 9">Class 9</option>
+                <option value="Class 8">Class 8</option>
+                <option value="Class 7">Class 7</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="border-t border-neutral-100 pt-6 mt-6 space-y-4">
+            <h3 class="text-sm font-bold text-neutral-800 uppercase tracking-wider">Academic Term Marks (0 - 100)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div class="space-y-2">
+                <label class="block text-xs font-bold text-neutral-600 uppercase">English *</label>
+                <input type="number" id="marks-english" min="0" max="100" placeholder="0-100" required class="w-full px-4 py-2.5 rounded-xl border border-neutral-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+              </div>
+              <div class="space-y-2">
+                <label class="block text-xs font-bold text-neutral-600 uppercase">Mathematics *</label>
+                <input type="number" id="marks-maths" min="0" max="100" placeholder="0-100" required class="w-full px-4 py-2.5 rounded-xl border border-neutral-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+              </div>
+              <div class="space-y-2">
+                <label class="block text-xs font-bold text-neutral-600 uppercase">Science *</label>
+                <input type="number" id="marks-science" min="0" max="100" placeholder="0-100" required class="w-full px-4 py-2.5 rounded-xl border border-neutral-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+              </div>
+            </div>
+          </div>
+
+          <div class="flex gap-4 justify-end border-t border-neutral-100 pt-6 mt-6">
+            <button type="button" onclick="cancelForm()" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold py-2.5 px-6 rounded-xl text-sm transition-colors">Cancel</button>
+            <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 px-6 rounded-xl text-sm shadow-md transition-colors flex items-center gap-2">
+              <i data-lucide="save" class="w-4 h-4"></i> Save Student
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Tab: Student List -->
+    <section id="tab-student-list" class="tab-content hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-black text-neutral-800">Academic Student List</h2>
+          <p class="text-sm text-neutral-500">Query and execute administrative CRUD functions safely.</p>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="bg-white p-4 rounded-2xl border border-neutral-100 shadow-sm grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="relative md:col-span-2">
+          <i data-lucide="search" class="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400 w-5 h-5 pointer-events-none"></i>
+          <input type="text" id="search-input" oninput="renderStudentList()" placeholder="Keyword lookup by name, ID code, email..." class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-neutral-200 focus:border-indigo-500 bg-white text-sm focus:outline-none transition-colors">
+        </div>
+        <div class="relative">
+          <i data-lucide="filter" class="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400 w-4 h-4 pointer-events-none"></i>
+          <select id="filter-class" onchange="renderStudentList()" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-neutral-200 bg-white text-sm focus:outline-none appearance-none">
+            <option value="All">All School Classes</option>
+            <option value="Class 10">Class 10</option>
+            <option value="Class 9">Class 9</option>
+            <option value="Class 8">Class 8</option>
+            <option value="Class 7">Class 7</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- DataTable -->
+      <div class="bg-white rounded-2xl border border-neutral-100 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[700px]">
+            <thead>
+              <tr class="bg-neutral-50 border-b border-neutral-100 text-xs font-bold text-neutral-500 uppercase tracking-wider">
+                <th class="py-4 px-6">ID</th>
+                <th class="py-4 px-6">Full Name</th>
+                <th class="py-4 px-6">Class</th>
+                <th class="py-4 px-6 text-center">Marks (E / M / S)</th>
+                <th class="py-4 px-6 text-center">Total Marks</th>
+                <th class="py-4 px-6 text-center">Percentage</th>
+                <th class="py-4 px-6 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="student-list-tbody" class="divide-y divide-neutral-100 text-sm">
+              <!-- Dynamic Rows -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab: Report Card Details (Printable) -->
+    <section id="tab-report-cards" class="tab-content hidden space-y-6">
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-neutral-100 shadow-sm print:hidden">
+        <div class="flex items-center gap-3">
+          <label class="text-xs font-bold text-neutral-500 uppercase tracking-wider">Select Student:</label>
+          <select id="report-student-select" onchange="handleReportSelect()" class="px-3 py-2 rounded-xl border border-neutral-200 bg-white text-sm focus:outline-none min-w-[200px]">
+            <!-- Options dynamically loaded -->
+          </select>
+        </div>
+        <button onclick="window.print()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 px-5 rounded-xl text-sm shadow-md transition-colors flex items-center justify-center gap-2">
+          <i data-lucide="printer" class="w-4 h-4"></i> Print Report Card
+        </button>
+      </div>
+
+      <!-- Main certificate layout -->
+      <div id="report-card-printout" class="max-w-3xl mx-auto bg-white p-8 md:p-12 rounded-3xl border border-neutral-100 shadow-lg relative print:shadow-none print:border-none print:p-0 print:rounded-none">
+        <div class="text-center pb-8 border-b border-indigo-100 space-y-2">
+          <div class="flex justify-center items-center gap-2">
+            <i data-lucide="graduation-cap" class="w-10 h-10 text-indigo-700"></i>
+            <span class="text-sm font-semibold tracking-widest text-indigo-800 uppercase block">Academic Academy</span>
+          </div>
+          <h1 class="text-2xl md:text-3xl font-serif font-black text-neutral-800">OFFICIAL STUDENT REPORT CARD</h1>
+          <p class="text-xs text-neutral-400 uppercase tracking-widest font-semibold">Consolidated Academic Record • Term I</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 py-8 border-b border-indigo-50">
+          <div class="space-y-3">
+            <div class="flex gap-4">
+              <span class="text-xs font-semibold text-neutral-400 w-24 uppercase">Student Name:</span>
+              <span id="rep-name" class="text-sm font-bold text-neutral-850">Select student</span>
+            </div>
+            <div class="flex gap-4">
+              <span class="text-xs font-semibold text-neutral-400 w-24 uppercase">Student ID:</span>
+              <span id="rep-id" class="text-sm font-mono font-extrabold text-neutral-700">-</span>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <div class="flex gap-4">
+              <span class="text-xs font-semibold text-neutral-400 w-24 uppercase">School Class:</span>
+              <span id="rep-class" class="text-sm font-extrabold text-neutral-700">-</span>
+            </div>
+            <div class="flex gap-4">
+              <span class="text-xs font-semibold text-neutral-400 w-24 uppercase">Email Address:</span>
+              <span id="rep-email" class="text-sm text-neutral-600">-</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="py-8 space-y-4">
+          <h3 class="text-xs font-bold text-indigo-700 uppercase tracking-wider flex items-center gap-2">
+            <i data-lucide="book-open" class="w-4 h-4"></i> Curriculum Subject Breakdown
+          </h3>
+          <div class="overflow-hidden border border-neutral-100 rounded-2xl">
+            <table class="w-full border-collapse text-left text-sm animate-fade-in">
+              <thead>
+                <tr class="bg-neutral-50 border-b border-neutral-100 text-xs font-bold text-neutral-500 uppercase tracking-wider">
+                  <th class="py-3.5 px-5">Subject Term</th>
+                  <th class="py-3.5 px-5 text-center">Maximum Marks</th>
+                  <th class="py-3.5 px-5 text-center">Obtained Marks</th>
+                  <th class="py-3.5 px-5 text-center">Grade</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="py-4 px-5 font-semibold text-neutral-800">English Language</td>
+                  <td class="py-4 px-5 text-center text-neutral-500">100</td>
+                  <td id="rep-score-english" class="py-4 px-5 text-center font-extrabold text-neutral-800">-</td>
+                  <td id="rep-grade-english" class="py-4 px-5 text-center font-black">-</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-5 font-semibold text-neutral-800">Mathematics</td>
+                  <td class="py-4 px-5 text-center text-neutral-500">100</td>
+                  <td id="rep-score-maths" class="py-4 px-5 text-center font-extrabold text-neutral-800">-</td>
+                  <td id="rep-grade-maths" class="py-4 px-5 text-center font-black">-</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-5 font-semibold text-neutral-800">General Sciences</td>
+                  <td class="py-4 px-5 text-center text-neutral-500">100</td>
+                  <td id="rep-score-science" class="py-4 px-5 text-center font-extrabold text-neutral-850">-</td>
+                  <td id="rep-grade-science" class="py-4 px-5 text-center font-black">-</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 py-6 px-5 rounded-2xl bg-indigo-50/20 border border-indigo-100/30">
+          <div class="text-center border-r border-neutral-100">
+            <span class="text-2xs font-bold text-neutral-400 uppercase tracking-widest block">Total Gathered</span>
+            <span id="rep-total" class="text-xl md:text-2xl font-black text-neutral-800 mt-1 block">0</span>
+            <span class="text-3xs font-medium text-neutral-400">out of 300</span>
+          </div>
+          <div class="text-center border-r border-neutral-100">
+            <span class="text-2xs font-bold text-neutral-400 uppercase tracking-widest block">Percentage</span>
+            <span id="rep-percentage" class="text-xl md:text-2xl font-black text-neutral-800 mt-1 block">0%</span>
+          </div>
+          <div class="text-center">
+            <span class="text-2xs font-bold text-neutral-400 uppercase tracking-widest block">Consolidated Grade</span>
+            <span id="rep-con-grade" class="text-xl md:text-2xl font-black text-indigo-700 mt-1 block">-</span>
+          </div>
+        </div>
+
+        <div class="pt-8 pb-12 space-y-2">
+          <span class="text-2xs font-bold text-neutral-400 uppercase tracking-widest block">Evaluation Remarks:</span>
+          <p id="rep-remarks" class="text-sm font-medium text-neutral-600 bg-neutral-50 px-5 py-4 rounded-2xl italic border border-neutral-100 leading-relaxed">-</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-16 pt-12 border-t border-neutral-100">
+          <div class="text-center space-y-1">
+            <div class="h-10 flex items-end justify-center">
+              <div class="w-32 border-b border-neutral-300 font-serif italic text-xs text-neutral-400 select-none">Admin Office</div>
+            </div>
+            <p class="text-[10px] font-bold text-neutral-400 uppercase tracking-widest">Homeroom Coordinator</p>
+          </div>
+          <div class="text-center space-y-1">
+            <div class="h-10 flex items-end justify-center">
+              <div class="w-32 border-b border-neutral-300 font-serif italic text-xs text-indigo-800 select-none">M. Archbold</div>
+            </div>
+            <p class="text-[10px] font-bold text-neutral-400 uppercase tracking-widest">Principal of Academy</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab: Sports Gallery -->
+    <section id="tab-sports-gallery" class="tab-content hidden space-y-8 animate-fade-in">
+      <div class="bg-gradient-to-br from-indigo-700 to-purple-800 p-8 rounded-3xl text-white shadow-xl relative overflow-hidden">
+        <div class="relative z-10 space-y-2 max-w-xl">
+          <div class="flex items-center gap-2">
+            <i data-lucide="trophy" class="w-5 h-5 text-amber-300"></i>
+            <span class="text-xs font-semibold tracking-wider text-amber-200 uppercase">School Athletics</span>
+          </div>
+          <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight">Sports & Outdoor Activities Gallery</h2>
+          <p class="text-indigo-100 text-xs md:text-sm leading-relaxed">
+            School is more than scoring grades! We encourage our students to join dynamic training clubs to promote mental tenacity and physical well-being.
+          </p>
+        </div>
+      </div>
+
+      <!-- Sports Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Cricket -->
+        <div class="flex flex-col bg-white rounded-2xl overflow-hidden border border-neutral-100 shadow-sm hover:shadow-lg transition-all group">
+          <div class="relative aspect-[4/3] overflow-hidden bg-neutral-100">
+            <img src="https://images.unsplash.com/photo-1531415080290-bc9851398904?auto=format&fit=crop&w=800&q=80" alt="Cricket" referrerPolicy="no-referrer" class="w-full h-full object-cover transition-transform group-hover:scale-105">
+            <div class="absolute top-4 left-4 bg-indigo-900/60 backdrop-blur-md px-3 py-1 rounded-full text-white text-[10px] font-bold uppercase">Autumn / Summer</div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <h3 class="text-lg font-black text-neutral-800">Cricket</h3>
+            <p class="text-neutral-500 text-xs mt-2">Senior Academy Cricket Team. Learn advanced bowling, batting skills, and team tactics.</p>
+          </div>
+        </div>
+        <!-- Football -->
+        <div class="flex flex-col bg-white rounded-2xl overflow-hidden border border-neutral-100 shadow-sm hover:shadow-lg transition-all group">
+          <div class="relative aspect-[4/3] overflow-hidden bg-neutral-100">
+            <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80" alt="Football" referrerPolicy="no-referrer" class="w-full h-full object-cover transition-transform group-hover:scale-105">
+            <div class="absolute top-4 left-4 bg-indigo-900/60 backdrop-blur-md px-3 py-1 rounded-full text-white text-[10px] font-bold uppercase">Year Round</div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <h3 class="text-lg font-black text-neutral-800">Football</h3>
+            <p class="text-neutral-500 text-xs mt-2">Vibrant training sessions centering on skill work, coordination, stamina, and standard tournaments.</p>
+          </div>
+        </div>
+        <!-- Basketball -->
+        <div class="flex flex-col bg-white rounded-2xl overflow-hidden border border-neutral-100 shadow-sm hover:shadow-lg transition-all group">
+          <div class="relative aspect-[4/3] overflow-hidden bg-neutral-100">
+            <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=80" alt="Basketball" referrerPolicy="no-referrer" class="w-full h-full object-cover transition-transform group-hover:scale-105">
+            <div class="absolute top-4 left-4 bg-indigo-900/60 backdrop-blur-md px-3 py-1 rounded-full text-white text-[10px] font-bold uppercase">Winter / Spring</div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <h3 class="text-lg font-black text-neutral-800">Basketball</h3>
+            <p class="text-neutral-500 text-xs mt-2">Drills on shooting formats, dribbling coordinates, spatial positioning, and high-intensity game plays.</p>
+          </div>
+        </div>
+        <!-- Tennis -->
+        <div class="flex flex-col bg-white rounded-2xl overflow-hidden border border-neutral-100 shadow-sm hover:shadow-lg transition-all group">
+          <div class="relative aspect-[4/3] overflow-hidden bg-neutral-100">
+            <img src="https://images.unsplash.com/photo-1595435934249-5df7ed86e1c0?auto=format&fit=crop&w=800&q=80" alt="Tennis" referrerPolicy="no-referrer" class="w-full h-full object-cover transition-transform group-hover:scale-105">
+            <div class="absolute top-4 left-4 bg-indigo-900/60 backdrop-blur-md px-3 py-1 rounded-full text-white text-[10px] font-bold uppercase">Spring / Summer</div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <h3 class="text-lg font-black text-neutral-800">Tennis</h3>
+            <p class="text-neutral-500 text-xs mt-2">Singles and doubles coaching focus, footwork dynamics, spin serves, and friendly match systems.</p>
+          </div>
+        </div>
+        <!-- Hockey -->
+        <div class="flex flex-col bg-white rounded-2xl overflow-hidden border border-neutral-100 shadow-sm hover:shadow-lg transition-all group">
+          <div class="relative aspect-[4/3] overflow-hidden bg-neutral-100">
+            <img src="https://images.unsplash.com/photo-1515523110800-9415d13b84a8?auto=format&fit=crop&w=800&q=80" alt="Hockey" referrerPolicy="no-referrer" class="w-full h-full object-cover transition-transform group-hover:scale-105">
+            <div class="absolute top-4 left-4 bg-indigo-900/60 backdrop-blur-md px-3 py-1 rounded-full text-white text-[10px] font-bold uppercase">Winter</div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <h3 class="text-lg font-black text-neutral-800">Hockey</h3>
+            <p class="text-neutral-500 text-xs mt-2">Stamina-backed stick skills, defensive strategies, dribbles, and tactical team cohesion building.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800 print:hidden mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-sm">S</div>
+        <div>
+          <p class="text-white text-sm font-extrabold tracking-tight">St. Jude's High School</p>
+          <p class="text-[10px] text-slate-500">Standalone Academic Administration System</p>
+        </div>
+      </div>
+      <div class="text-xs text-slate-500 font-medium">
+        &copy; 2026 Academic Records. Pure Vanilla JavaScript & Local Storage.
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

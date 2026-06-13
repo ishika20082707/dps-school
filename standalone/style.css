@@ -1,0 +1,44 @@
+/* Custom CSS fallback systems for the standalone vanilla JS report app */
+
+/* Hide native navigation items during browser printing */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #report-card-printout, #report-card-printout * {
+    visibility: visible;
+  }
+  #report-card-printout {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+  }
+}
+
+/* Tab contents conditional rendering */
+.tab-content.hidden {
+  display: none !important;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.35s ease-out forwards;
+}

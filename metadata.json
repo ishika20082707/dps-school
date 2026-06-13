@@ -1,0 +1,6 @@
+{
+  "name": "Student Report Card System",
+  "description": "A comprehensive Student Report Card System for managing students, recording marks for English, Maths, & Science, analyzing class performance with a dynamic dashboard, generating and printing individual report cards, and exploring a school sports gallery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
